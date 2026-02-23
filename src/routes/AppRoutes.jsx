@@ -14,6 +14,7 @@ import TrainerDashboard from "../pages/dashboard/TrainerDashboard";
 import CenterDashboard from "../pages/dashboard/CenterDashboard";
 import TrainerCenterDashboard from "../pages/dashboard/TrainerCenterDashboard";
 import RecipeDashboard from "../pages/dashboard/RecipeDashboard";
+import ScrollToTop from "../components/ScrollToTop";
 
 const ProtectedRoute = ({ children, partnerType, role }) => {
   const {
@@ -39,79 +40,83 @@ const ProtectedRoute = ({ children, partnerType, role }) => {
 
 const AppRoutes = () => {
   return (
-    <Routes>
-      {/* Public Routes */}
-      <Route path="/" element={<Landing />} />
-      <Route path="/explore-partners" element={<ExplorePartners />} />
+    <>
+      <ScrollToTop />
 
-      {/* Auth Routes */}
-      <Route path="/auth/store-vendor" element={<StoreVendorLogin />} />
-      <Route path="/auth/diet-coach" element={<DietCoachLogin />} />
-      <Route path="/auth/fitness" element={<FitnessLogin />} />
-      <Route path="/auth/recipe" element={<RecipeLogin />} />
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<Landing />} />
+        <Route path="/explore-partners" element={<ExplorePartners />} />
 
-      {/* Dashboard Routes */}
-      <Route
-        path="/dashboard/store"
-        element={
-          <ProtectedRoute partnerType="store-vendor">
-            <StoreDashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/dashboard/diet"
-        element={
-          <ProtectedRoute partnerType="diet-coach">
-            <DietDashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/dashboard/trainer"
-        element={
-          <ProtectedRoute partnerType="fitness" role="trainer">
-            <TrainerDashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/dashboard/center"
-        element={
-          <ProtectedRoute partnerType="fitness" role="center">
-            <CenterDashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/dashboard/trainer-center"
-        element={
-          <ProtectedRoute partnerType="fitness" role="both">
-            <TrainerCenterDashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/dashboard/recipe"
-        element={
-          <ProtectedRoute partnerType="recipe">
-            <RecipeDashboard />
-          </ProtectedRoute>
-        }
-      />
+        {/* Auth Routes */}
+        <Route path="/auth/store-vendor" element={<StoreVendorLogin />} />
+        <Route path="/auth/diet-coach" element={<DietCoachLogin />} />
+        <Route path="/auth/fitness" element={<FitnessLogin />} />
+        <Route path="/auth/recipe" element={<RecipeLogin />} />
 
-      <Route
-        path="/dashboard/center/add-trainer"
-        element={
-          <ProtectedRoute partnerType="fitness" role="center">
-            <AddTrainer />
-          </ProtectedRoute>
-        }
-      />
+        {/* Dashboard Routes */}
+        <Route
+          path="/dashboard/store"
+          element={
+            <ProtectedRoute partnerType="store-vendor">
+              <StoreDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/diet"
+          element={
+            <ProtectedRoute partnerType="diet-coach">
+              <DietDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/trainer"
+          element={
+            <ProtectedRoute partnerType="fitness" role="trainer">
+              <TrainerDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/center"
+          element={
+            <ProtectedRoute partnerType="fitness" role="center">
+              <CenterDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/trainer-center"
+          element={
+            <ProtectedRoute partnerType="fitness" role="both">
+              <TrainerCenterDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/recipe"
+          element={
+            <ProtectedRoute partnerType="recipe">
+              <RecipeDashboard />
+            </ProtectedRoute>
+          }
+        />
 
-      {/* 404 Route */}
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        <Route
+          path="/dashboard/center/add-trainer"
+          element={
+            <ProtectedRoute partnerType="fitness" role="center">
+              <AddTrainer />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* 404 Route */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 };
 
